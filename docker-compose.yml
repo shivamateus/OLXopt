@@ -1,0 +1,22 @@
+# Postgres with the pgvector extension — the single store for relational data
+# AND embeddings (vector columns + HNSW index). For the personal-tool MVP this
+# is the only service that must run; the API/worker run on the host via the CLI.
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: olxopt
+      POSTGRES_PASSWORD: olxopt
+      POSTGRES_DB: olxopt
+    ports:
+      - "5432:5432"
+    volumes:
+      - olxopt_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U olxopt -d olxopt"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  olxopt_pgdata:

@@ -1,0 +1,80 @@
+[project]
+name = "olxopt"
+version = "0.1.0"
+description = "Multimodal deal/arbitrage finder for OLX.pt — embeds listing images + descriptions, predicts a fair price, and surfaces underpriced opportunities."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "OLXopt" }]
+
+# Core dependencies — everything needed to scrape, store, score and serve.
+# The heavy embedding stack (torch / open_clip / sentence-transformers) lives in
+# the optional `ml` extra so the rest of the project (and its tests) install fast.
+dependencies = [
+    "sqlalchemy>=2.0",
+    "psycopg[binary]>=3.2",
+    "pgvector>=0.3",
+    "alembic>=1.13",
+    "pydantic>=2.6",
+    "pydantic-settings>=2.2",
+    "httpx>=0.27",
+    "selectolax>=0.3.21",
+    "typer>=0.12",
+    "rich>=13.7",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "lightgbm>=4.3",
+    "scikit-learn>=1.4",
+    "pillow>=10.3",
+    "imagehash>=4.3",
+    "opencv-python-headless>=4.9",
+    "python-dotenv>=1.0",
+    "tenacity>=8.2",
+]
+
+[project.optional-dependencies]
+# Heavy local embedding models. Install with: uv sync --extra ml
+ml = [
+    "torch>=2.2",
+    "open-clip-torch>=2.24",
+    "sentence-transformers>=3.0",
+]
+api = [
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.30",
+]
+dev = [
+    "pytest>=8.1",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.4",
+    "mypy>=1.10",
+]
+
+[project.scripts]
+olxopt = "olxopt.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["packages/core/olxopt"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["packages/core"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W"]
+ignore = ["B008"]  # typer uses function calls in defaults
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+mypy_path = "packages/core"
+
+[tool.pytest.ini_options]
+pythonpath = ["packages/core"]
+testpaths = ["packages/core/tests"]
+asyncio_mode = "auto"

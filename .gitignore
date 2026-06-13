@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Env / secrets
+.env
+.env.local
+*.local
+
+# Data / model artifacts (do not commit scraped data or trained models)
+data/*
+!data/.gitkeep
+packages/core/olxopt/pricing/artifacts/*
+!packages/core/olxopt/pricing/artifacts/.gitkeep
+*.lgb
+*.joblib
+*.pkl
+
+# Node / Next.js
+node_modules/
+apps/web/.next/
+apps/web/out/
+apps/web/.turbo/
+npm-debug.log*
+yarn-error.log*
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
